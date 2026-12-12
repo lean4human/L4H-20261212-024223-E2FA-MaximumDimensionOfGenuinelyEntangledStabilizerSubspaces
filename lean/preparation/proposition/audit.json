@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source works with nontrivial cuts and begins its construction at two parties in Equation Eighty-Five. The one-party case falls outside that multipartite scope.",
+      "clause": "parameters-and-ambient-space",
+      "conclusion": "Each fixed pair of allowed parameters has its own existence claim and universal bound for complex subspace dimensions.",
+      "definitions": "The function type of configurations indexes the standard tensor basis, with one residue label at each party.",
+      "dependencies": "The local dimension gives the residue type, and the finite party type determines its tensor basis without needing an additional Hilbert space hypothesis.",
+      "hypotheses": "The prime hypothesis supplies a nonzero local dimension, and the party count condition is imposed before the extremal claims.",
+      "nonvacuity": "For each allowed pair the computational basis is finite and inhabited. The witness obligation separately requires an admissible nonzero fixed space.",
+      "quantifiers": "The outer quantifiers cover every natural party count at least two and every natural prime local dimension.",
+      "scope_and_credit": "This is the prime-dimensional multipartite setting of Makuta, Kuzaka, and Augusiak on pages two and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At local dimension two the root is minus one, which gives the phase group specified by the paper for this case.",
+      "clause": "pauli-representation",
+      "conclusion": "The matrix describes the product with the clock acting before the shift at each coordinate. Phases in the tensor factors multiply to the single global phase.",
+      "definitions": "A column of the operator has its nonzero coefficient at the shifted basis label. Its phase exponent is the global phase residue plus the sum of the local clock exponents times the input labels.",
+      "dependencies": "The single nonzero entry per column follows directly from applying the shift and clock matrices in Equation Seven to a tensor basis vector.",
+      "hypotheses": "The root is the positive-phase primitive root in Equation Seven. All exponent arithmetic and basis shifts are taken modulo the common local dimension.",
+      "nonvacuity": "The zero word gives the identity and each word is a nonzero phase times a permutation on basis vectors.",
+      "quantifiers": "Each Pauli word has a phase residue and two residue-valued functions with a coordinate for every party.",
+      "scope_and_credit": "The original paper supplies these Pauli conventions in the stabilizer preliminaries on pages two and three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated or identity generators leave the group unchanged. The empty family generates the identity group and remains subject to the entanglement criterion.",
+      "clause": "stabilizer-group",
+      "conclusion": "Every generator family passing these two conjuncts generates a stabilizer and every stabilizer in the finite Pauli group admits a finite list of word representatives.",
+      "definitions": "The finite Pauli operators are invertible. Their generated matrix submonoid is a subgroup because each element has finite order and its inverse is a nonnegative power.",
+      "dependencies": "Any choice of finite word representatives works because the closure is taken over the actual matrices, whose multiplication is the source group operation.",
+      "hypotheses": "The first conjunct makes the generated group abelian. The scalar membership implication forces every scalar member to be the identity.",
+      "nonvacuity": "The identity is always in the closure, so the implication that scalar members equal the identity implements the source condition in both directions.",
+      "quantifiers": "The condition checks every generator pair and every complex scalar in the generated algebraic closure.",
+      "scope_and_credit": "This matches the two stabilizer axioms on page three immediately before Equation Eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty family the intersection is the whole complex state space. Entanglement is tested on that full space whenever the family is considered.",
+      "clause": "full-common-fixed-space",
+      "conclusion": "The intersection is exactly the full subspace of common fixed vectors, as required by Equation Eleven and the subsequent maximal fixed space definition.",
+      "definitions": "The infimum of fixed submodules is their intersection over the complex numbers, so it imposes all the fixed vector equations together.",
+      "dependencies": "A vector fixed by the generators is fixed by products and the identity, which accounts for the group quantifier in the source.",
+      "hypotheses": "The fixed maps are the matrix actions on column vectors for the same family used to define the stabilizer.",
+      "nonvacuity": "The admissibility predicate separately excludes the bottom submodule and does so before the nonzero vector entanglement test.",
+      "quantifiers": "Each vector in the space is fixed by every generator and consequently by each member of the generated stabilizer.",
+      "scope_and_credit": "This is the definition of a stabilizer subspace on page three, with complex dimension taken later in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When there are two parties a singleton and its complement form a tested cut. Empty-side cuts and the zero vector are outside the factorization test.",
+      "clause": "genuine-multipartite-entanglement",
+      "conclusion": "The negated existence of the two amplitude factors means every nonzero vector is entangled across each of the required cuts.",
+      "definitions": "A simple tensor has an amplitude equal at each configuration to the product of two complex amplitude functions on the respective restricted configurations.",
+      "dependencies": "In finite tensor bases the coordinate product is equivalent to a simple tensor. Nonzero unnormalized vectors can be normalized without changing factorizability.",
+      "hypotheses": "The fixed space must be nonzero. The antecedents ensure a nonzero vector within that same space and a cut with two nonempty sides.",
+      "nonvacuity": "Both sides of a permitted cut have a nonempty finite coordinate indexing type. Explicit nonzero conditions remove vacuity from a zero fixed space.",
+      "quantifiers": "The test ranges over every nonzero fixed vector and every subset of parties for which both it and its complement are nonempty.",
+      "scope_and_credit": "The condition follows the pure-state and subspace definitions on page two. The paper treats the partial-transpose consequences in a separate section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two parties the inner ceiling is one, the least count is two and the candidate is one. In general the required count is at most the number of parties, so natural subtraction has the intended exponent.",
+      "clause": "candidate-dimension",
+      "conclusion": "For a positive inner ceiling, the least integer whose unordered pair count reaches it is the floor of half of three plus the integer square root of eight times that ceiling. This is exactly the outer ceiling in Equation Forty-Two.",
+      "definitions": "The first quotient computes the ceiling of one less than the party count divided by one less than the local dimension. The square root expression encodes the least generator count in the paper.",
+      "dependencies": "The neighboring odd square thresholds differ by one from eight times the corresponding triangular numbers, which gives the integer square root translation of Equation Forty-Three.",
+      "hypotheses": "The ratio has positive denominator and the ceiling is positive because the local dimension is prime and at least two parties are present.",
+      "nonvacuity": "The candidate power is positive for every allowed input, and the existence clause makes it a dimension achieved in the admissible class.",
+      "quantifiers": "The candidate is determined separately for every allowed pair of party count and prime local dimension.",
+      "scope_and_credit": "The formula is from Conjecture Two and Equations Forty-Two and Forty-Three on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper begins its witness family with the two-party generators in Equation Eighty-Five, where the dimension is one.",
+      "clause": "attainment",
+      "conclusion": "Equality of the witness dimension with the candidate supplies the attainment half of the maximum claim.",
+      "definitions": "Its dimension is the complex finrank of the full common fixed space defined for that same family.",
+      "dependencies": "The paper supplies a recursive construction in Appendix C, which a formal proof could use to discharge this existential clause.",
+      "hypotheses": "The witness must satisfy every admissibility conjunct, including nonzero fixed space and entanglement across all nontrivial cuts.",
+      "nonvacuity": "The equality witness is an explicit obligation in the proposition and its subspace cannot be zero by admissibility.",
+      "quantifiers": "For each allowed pair of parameters there exists a natural family size and a Pauli word family of that size.",
+      "scope_and_credit": "The attaining family is due to the paper authors. Their Appendix C theorem addresses this half of Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Redundant generators preserve the fixed space and consequently preserve its dimension. The bound applies regardless of the choice of finite family.",
+      "clause": "universal-upper-bound",
+      "conclusion": "The inequality bounds each admissible complex dimension above by the candidate. Together with equality for a witness, this states the exact maximum.",
+      "definitions": "Every stabilizer in the source Pauli group can be listed by finite generators, and the dimension is computed from the full common fixed space.",
+      "dependencies": "The source implication uses the rank bound, unordered generator pair count and the prime-dimensional dimension formula for an independent family.",
+      "hypotheses": "The bound is required for precisely those families satisfying stabilizer, nonzero fixed space and genuine multipartite entanglement conditions.",
+      "nonvacuity": "The accompanying existence claim supplies an admissible family for every allowed input, so the universal bound concerns a nonempty class.",
+      "quantifiers": "The universal conjunct ranges over all finite family sizes and all Pauli word families at each allowed pair of parameters.",
+      "scope_and_credit": "The paper authors give the implication from Conjecture One. Trureturing supplies that separate rank lower bound, and its cited theorem concludes a finite-field rank inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d26f3a0a404196f22a228a94f3a1cc6e27e6044e6dabb5943ba70260039bde58",
+  "repository": "lean4human/L4H-20261212-024223-E2FA-MaximumDimensionOfGenuinelyEntangledStabilizerSubspaces",
+  "reviewer_operation": "site-review-KgaVBAj3p33Sgb5SJCFEEUwEb9LDvktoTig2yOKyNvM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the exact maximum question of Conjecture Two in the fixed second arXiv version. The proposal clauses cover the prime multipartite domain, the Pauli matrix action, group admissibility, the full common fixed space, and genuine entanglement across every nontrivial cut. They account for the complete candidate formula and the two directions of maximality as equality for an admissible witness and an upper bound on every admissible space. The target states the proposition whose proof or refutation answers the manuscript question. The same paper independently states Conjecture One and supplies the attainment and the conditional implication for Conjecture Two.",
+  "source_digest": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f",
+  "target_id": "proposition"
+}

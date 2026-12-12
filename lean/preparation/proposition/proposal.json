@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $N\\ge 2$ and every prime $d$, is the largest complex dimension of a genuinely multipartite entangled stabilizer subspace of $(\\mathbb C^d)^{\\otimes N}$ equal to",
+      "id": "parameters-and-ambient-space",
+      "lean_fragment": "  exact ∀ (N d : ℕ), 2 ≤ N → ∀ prime : Nat.Prime d,\n    letI : NeZero d := ⟨prime.ne_zero⟩\n    let Index := Fin N → ZMod d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\omega=\\exp(2\\pi i/d)$. On the standard basis of $\\mathbb C^d$, the local Pauli operators are $X e_j=e_{j+1}$ and $Z e_j=\\omega^j e_j$, with indices modulo $d$. The generalized Pauli group consists of the matrices $\\omega^r\\bigotimes_{j=1}^N X^{a_j}Z^{b_j}$ with all exponents taken modulo $d$.",
+      "id": "pauli-representation",
+      "lean_fragment": "    let Word := ZMod d × Index × Index\n    let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    let operator (w : Word) : Matrix Index Index ℂ :=\n      Matrix.of fun u v =>\n        if u = (fun n => v n + w.2.1 n) then\n          root ^ (w.1 + Finset.sum Finset.univ (fun n : Fin N => w.2.2 n * v n)).val\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A stabilizer is an abelian subgroup $S$ of this group whose only scalar matrix is the identity.",
+      "id": "stabilizer-group",
+      "lean_fragment": "    let admissible (k : ℕ) (G : Fin k → Word) : Prop :=\n      (∀ i j, Commute (operator (G i)) (operator (G j))) ∧\n      (∀ c : ℂ,\n        Matrix.scalar Index c ∈ Submonoid.closure (Set.range (fun i => operator (G i))) →\n        c = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its stabilizer subspace is the full common fixed space $V=\\{v\\mid Gv=v\\text{ for every }G\\in S\\}$.",
+      "id": "full-common-fixed-space",
+      "lean_fragment": "    let fixedSpace (k : ℕ) (G : Fin k → Word) : Submodule ℂ (Index → ℂ) :=\n      ⨅ i, LinearMap.fixedSubmodule (operator (G i)).mulVecLin",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero such $V$ is genuinely multipartite entangled if every nonzero vector in $V$ is nonfactorizable across every partition of the parties into two nonempty sets.",
+      "id": "genuine-multipartite-entanglement",
+      "lean_fragment": "      fixedSpace k G ≠ ⊥ ∧\n      (∀ ψ ∈ fixedSpace k G, ψ ≠ 0 →\n        ∀ Q : Set (Fin N), Q.Nonempty → Qᶜ.Nonempty →\n          ¬ (∃ a : (Q → ZMod d) → ℂ, ∃ b : ((Qᶜ : Set (Fin N)) → ZMod d) → ℂ,\n            ∀ u : Index, ψ u = a (fun i => u i.1) * b (fun i => u i.1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nd^{N-k_{\\min}(N,d)},\\qquad\nk_{\\min}(N,d)=\\left\\lceil\n\\frac{1+\\sqrt{1+8\\left\\lceil\\frac{N-1}{d-1}\\right\\rceil}}{2}\n\\right\\rceil.\n$$",
+      "id": "candidate-dimension",
+      "lean_fragment": "    let rankBound := (N - 1 + (d - 2)) / (d - 1)\n    let kMin := (Nat.sqrt (8 * rankBound) + 3) / 2\n    let candidate := d ^ (N - kMin)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjecture by establishing that the proposed dimension is attained",
+      "id": "attainment",
+      "lean_fragment": "    (∃ (k : ℕ) (G : Fin k → Word),\n      admissible k G ∧ Module.finrank ℂ (fixedSpace k G) = candidate) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "bounds the dimension of every such subspace",
+      "id": "universal-upper-bound",
+      "lean_fragment": "    (∀ (k : ℕ) (G : Fin k → Word),\n      admissible k G → Module.finrank ℂ (fixedSpace k G) ≤ candidate)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0199c84c2751e3a23fd32c6ea1df64c45257664d",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture Two specifies the largest complex dimension. Its candidate is a power of the local dimension whose exponent is the number of parties minus the least generator count for which the number of unordered pairs reaches the ceiling of the ratio of one less than the number of parties to one less than the local dimension. The statement requires an example attaining that dimension and an upper bound for every admissible subspace.",
+      "credit": "Owidiusz Makuta, Błażej Kuzaka, and Remigiusz Augusiak state Conjecture Two in the cited version and give the attaining construction and the implication from Conjecture One. The fixed Trureturing declaration establishes the commutation rank bound in Conjecture One.",
+      "motivation": "Quantum information researchers seek large subspaces in which every nonzero vector is entangled across every division of the parties into two nonempty groups. The prime dimensional stabilizer setting gives a concrete extremal question about the size of a quantum code.",
+      "statement": "For every integer $N\\ge 2$ and every prime $d$, is the largest complex dimension of a genuinely multipartite entangled stabilizer subspace of $(\\mathbb C^d)^{\\otimes N}$ equal to\n\n$$\nd^{N-k_{\\min}(N,d)},\\qquad\nk_{\\min}(N,d)=\\left\\lceil\n\\frac{1+\\sqrt{1+8\\left\\lceil\\frac{N-1}{d-1}\\right\\rceil}}{2}\n\\right\\rceil.\n$$\n\nProve the conjecture by establishing that the proposed dimension is attained and bounds the dimension of every such subspace, or give a counterexample.",
+      "title": "Maximum dimension of genuinely entangled stabilizer subspaces"
+    },
+    "zh": {
+      "contribution": "猜想二给出最大复维数。把减一后的方数除以减一后的局部维数并向上取整，求无序对数量至少达到该取整值所需的最少生成元数，再以局部维数为底，以方数减去该生成元数为指数。该命题要求给出达到候选维数的例子，并证明所有合格子空间的维数都不超过它。",
+      "credit": "原文作者 Owidiusz Makuta、Błażej Kuzaka 和 Remigiusz Augusiak 在所引版本中提出猜想二，给出达到候选维数的构造，并说明猜想一如何推出上界。所引 Trureturing 固定声明证明了猜想一的交换空间维数下界。",
+      "motivation": "量子信息研究关心这样的子空间能有多大，其中每个非零向量在把参与方分成两个非空群体的任意二分下都保持纠缠。素数局部维数的稳定子形式给出了一个具体的量子码极值问题。",
+      "statement": "对每个整数 $N\\ge 2$ 和每个素数 $d$，$(\\mathbb C^d)^{\\otimes N}$ 中真正多体纠缠的稳定子子空间的最大复维数是否等于\n\n$$\nd^{N-k_{\\min}(N,d)},\\qquad\nk_{\\min}(N,d)=\\left\\lceil\n\\frac{1+\\sqrt{1+8\\left\\lceil\\frac{N-1}{d-1}\\right\\rceil}}{2}\n\\right\\rceil.\n$$\n\n请证明候选维数可以达到且是所有这类子空间维数的上界，或者给出反例。",
+      "title": "真正多体纠缠稳定子子空间的最大维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-024223-E2FA-MaximumDimensionOfGenuinelyEntangledStabilizerSubspaces",
+  "review_scope": {
+    "boundary_cases": "Two parties is the least multipartite case and the paper starts its construction there. The candidate is then one for every prime local dimension, including two. The comparison spans every positive prime dimension even when the first ceiling sits at an integer.",
+    "correspondence": {
+      "conclusion": "For each allowed number of parties and local dimension, an admissible stabilizer subspace attains the candidate complex dimension and the dimension of every admissible stabilizer subspace is at most that value.",
+      "correspondence": "Finite submonoid closure of invertible matrices in the finite Pauli group is group generation. Fixing each generator is equivalent to fixing every element. Restricting a basis configuration to the two sides of a cut gives product amplitudes exactly for simple tensors. The integer square root formula gives the least count in Equation Forty-Three.",
+      "definitions": "The target uses the computational basis on the qudit tensor product, the phase and shift and clock form of the Pauli operators, the full common fixed space of an abelian scalar-free stabilizer, and the nonfactorization condition for every nontrivial bipartition.",
+      "hypotheses": "There are at least two parties and a common prime local dimension. A finite Pauli generating family has commuting matrices and generates no scalar other than the identity. Its fixed space is nonzero, and each of its nonzero vectors satisfies the entanglement condition.",
+      "reviewer": "site-review-KgaVBAj3p33Sgb5SJCFEEUwEb9LDvktoTig2yOKyNvM",
+      "scope": "The registered statement is the standalone second conjecture with its two extremal obligations. The original paper supplies the attainment in Appendix C and a conditional upper-bound argument. The fixed Trureturing contribution concerns the separate first conjecture.",
+      "source_statement": "The authors state Conjecture Two in Section Three point One of the fixed paper, on page six in Equation Forty-Two. They express the same least generator count by the unordered pair inequality in Equation Forty-Three."
+    },
+    "dependencies": "The standalone target uses Mathlib and writes out the relevant matrix, submodule and product conditions. The paper provides the link between independent generator count and fixed dimension and the Appendix C construction. The cited Trureturing rank theorem supplies an input to the upper bound.",
+    "domains": "The party indices form a finite set and the standard basis labels and Pauli exponents are residues modulo the common prime dimension. State vectors and matrices have complex coefficients, and the final dimension is over the complex numbers.",
+    "nonvacuity": "The hypotheses explicitly require the fixed space to be nonzero. There is also a required admissible witness attaining the candidate for every pair of admissible parameters, so a universally quantified upper bound alone would leave a source obligation open.",
+    "preparer": "site-publication-0199c84c2751e3a23fd32c6ea1df64c45257664d",
+    "reviewer": "site-review-KgaVBAj3p33Sgb5SJCFEEUwEb9LDvktoTig2yOKyNvM",
+    "source_sha256": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f",
+    "target_digest": "9946cd7b04c74e3df371ef0b9121cfaecf32b1aa90eb6d0c13c8849ebe99ae71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Owidiusz Makuta",
+      "Błażej Kuzaka",
+      "Remigiusz Augusiak"
+    ],
+    "locator": "Page six, Section Three point One, Conjecture Two and Equation Forty-Two.",
+    "path": "README.md",
+    "prior_credit": "Makuta, Kuzaka, and Augusiak give the attaining construction in Appendix C and the implication from Conjecture One in Section Three point One. Trureturing establishes the commutation-rank bound in Conjecture One.",
+    "revision": "0199c84c2751e3a23fd32c6ea1df64c45257664d",
+    "sha256": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f"
+  },
+  "source_digest": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f",
+  "sources": {
+    "README.md": {
+      "sha256": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (N d : ℕ), 2 ≤ N → ∀ prime : Nat.Prime d,\n    letI : NeZero d := ⟨prime.ne_zero⟩\n    let Index := Fin N → ZMod d\n    let Word := ZMod d × Index × Index\n    let root : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / (d : ℂ))\n    let operator (w : Word) : Matrix Index Index ℂ :=\n      Matrix.of fun u v =>\n        if u = (fun n => v n + w.2.1 n) then\n          root ^ (w.1 + Finset.sum Finset.univ (fun n : Fin N => w.2.2 n * v n)).val\n        else 0\n    let fixedSpace (k : ℕ) (G : Fin k → Word) : Submodule ℂ (Index → ℂ) :=\n      ⨅ i, LinearMap.fixedSubmodule (operator (G i)).mulVecLin\n    let admissible (k : ℕ) (G : Fin k → Word) : Prop :=\n      (∀ i j, Commute (operator (G i)) (operator (G j))) ∧\n      (∀ c : ℂ,\n        Matrix.scalar Index c ∈ Submonoid.closure (Set.range (fun i => operator (G i))) →\n        c = 1) ∧\n      fixedSpace k G ≠ ⊥ ∧\n      (∀ ψ ∈ fixedSpace k G, ψ ≠ 0 →\n        ∀ Q : Set (Fin N), Q.Nonempty → Qᶜ.Nonempty →\n          ¬ (∃ a : (Q → ZMod d) → ℂ, ∃ b : ((Qᶜ : Set (Fin N)) → ZMod d) → ℂ,\n            ∀ u : Index, ψ u = a (fun i => u i.1) * b (fun i => u i.1)))\n    let rankBound := (N - 1 + (d - 2)) / (d - 1)\n    let kMin := (Nat.sqrt (8 * rankBound) + 3) / 2\n    let candidate := d ^ (N - kMin)\n    (∃ (k : ℕ) (G : Fin k → Word),\n      admissible k G ∧ Module.finrank ℂ (fixedSpace k G) = candidate) ∧\n    (∀ (k : ℕ) (G : Fin k → Word),\n      admissible k G → Module.finrank ℂ (fixedSpace k G) ≤ candidate)\n",
+    "state": "preparing",
+    "target_digest": "9946cd7b04c74e3df371ef0b9121cfaecf32b1aa90eb6d0c13c8849ebe99ae71"
+  },
+  "target_id": "proposition"
+}
