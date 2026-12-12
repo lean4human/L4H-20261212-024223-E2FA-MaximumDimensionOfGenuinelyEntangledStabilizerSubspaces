@@ -24,6 +24,30 @@
           "value": "这一猜想确定素数局部维数下的稳定子码所能达到的最大维数，其中每个非零向量都在每一种非平凡二分下纠缠。附录构造并分析了一个达到猜想维数的稳定子子空间。Trureturing 固定的猜想一证明给出了论文上界论证所用的交换空间维数下界。"
         }
       },
+      "review": {
+        "boundary_cases": "Two parties is the least multipartite case and the paper starts its construction there. The candidate is then one for every prime local dimension, including two. The comparison spans every positive prime dimension even when the first ceiling sits at an integer.",
+        "correspondence": {
+          "conclusion": "For each allowed number of parties and local dimension, an admissible stabilizer subspace attains the candidate complex dimension and the dimension of every admissible stabilizer subspace is at most that value.",
+          "correspondence": "Finite submonoid closure of invertible matrices in the finite Pauli group is group generation. Fixing each generator is equivalent to fixing every element. Restricting a basis configuration to the two sides of a cut gives product amplitudes exactly for simple tensors. The integer square root formula gives the least count in Equation Forty-Three.",
+          "definitions": "The target uses the computational basis on the qudit tensor product, the phase and shift and clock form of the Pauli operators, the full common fixed space of an abelian scalar-free stabilizer, and the nonfactorization condition for every nontrivial bipartition.",
+          "hypotheses": "There are at least two parties and a common prime local dimension. A finite Pauli generating family has commuting matrices and generates no scalar other than the identity. Its fixed space is nonzero, and each of its nonzero vectors satisfies the entanglement condition.",
+          "reviewer": "site-review-KgaVBAj3p33Sgb5SJCFEEUwEb9LDvktoTig2yOKyNvM",
+          "scope": "The registered statement is the standalone second conjecture with its two extremal obligations. The original paper supplies the attainment in Appendix C and a conditional upper-bound argument. The fixed Trureturing contribution concerns the separate first conjecture.",
+          "source_statement": "The authors state Conjecture Two in Section Three point One of the fixed paper, on page six in Equation Forty-Two. They express the same least generator count by the unordered pair inequality in Equation Forty-Three."
+        },
+        "dependencies": "The standalone target uses Mathlib and writes out the relevant matrix, submodule and product conditions. The paper provides the link between independent generator count and fixed dimension and the Appendix C construction. The cited Trureturing rank theorem supplies an input to the upper bound.",
+        "domains": "The party indices form a finite set and the standard basis labels and Pauli exponents are residues modulo the common prime dimension. State vectors and matrices have complex coefficients, and the final dimension is over the complex numbers.",
+        "evidence": {
+          "audit_sha256": "decea1c775557d7df0ead6704d967124b694d18bee77accac76d1ca769655344",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d26f3a0a404196f22a228a94f3a1cc6e27e6044e6dabb5943ba70260039bde58"
+        },
+        "nonvacuity": "The hypotheses explicitly require the fixed space to be nonzero. There is also a required admissible witness attaining the candidate for every pair of admissible parameters, so a universally quantified upper bound alone would leave a source obligation open.",
+        "preparer": "site-publication-0199c84c2751e3a23fd32c6ea1df64c45257664d",
+        "reviewer": "site-review-KgaVBAj3p33Sgb5SJCFEEUwEb9LDvktoTig2yOKyNvM",
+        "source_sha256": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f",
+        "target_digest": "9946cd7b04c74e3df371ef0b9121cfaecf32b1aa90eb6d0c13c8849ebe99ae71"
+      },
       "source": {
         "authors": [
           "Owidiusz Makuta",
@@ -36,7 +60,7 @@
         "revision": "0199c84c2751e3a23fd32c6ea1df64c45257664d",
         "sha256": "f05660dd99c3bdf51bef210f9745b1dd9f0df741d75597a7cfbddcef672c3b9f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9946cd7b04c74e3df371ef0b9121cfaecf32b1aa90eb6d0c13c8849ebe99ae71"
     }
   }
